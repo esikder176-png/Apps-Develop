@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilliant Connect | Recharge & Digital Services</title>
+<style>
+:root{--green:#07965b;--dark:#10251d;--bg:#f4f7f5;--muted:#66756d;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--dark)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--green);font-size:20px}.sub{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#fff;font-weight:650;cursor:pointer}
+button.secondary{background:#e8f4ee;color:#087448}button.danger{background:#b83232}
+main{max-width:1100px;margin:24px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#073e2b,#0b9c60);color:white;padding:28px;border-radius:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.hero p{margin:0;color:#e1f5e9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 14px #173b2410}
+.service{display:flex;flex-direction:column;gap:9px;min-height:145px}.emoji{font-size:27px}.service h3{font-size:15px;margin:0}.service p{font-size:12px;color:var(--muted);margin:0}
+.section-title{margin:28px 0 12px;font-size:20px}.wallet{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.balance{font-size:30px;font-weight:800;color:var(--green)}.muted{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd9d1;border-radius:9px;margin:5px 0 12px;font:inherit;background:white}
+label{font-size:13px;font-weight:650}form{max-width:520px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8f4ee;color:#087448;font-size:11px}
+footer{text-align:center;color:var(--muted);padding:28px 15px;font-size:12px}
+.notice{background:#fff7df;border:1px solid #f1d98b;color:#735600;padding:12px;border-radius:10px;font-size:13px;margin-top:16px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:10}.modalbox{background:white;border-radius:16px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto}
+@media(max-width:600px){.top{align-items:flex-start}.hero{padding:22px}.wallet{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">BRILLIANT CONNECT</div><div class="sub">Recharge & Digital Services</div></div><div class="actions"><button class="secondary" id="loginBtn">Login</button><button id="registerBtn">Create Account</button></div></div></header>
+<main>
+<section class="hero"><h1>আপনার ডিজিটাল সার্ভিস, এক জায়গায়</h1><p>Recharge • Roaming • VPN • Subscription • Bill Payment</p></section>
+<div class="notice"><b>Starter Demo:</b> এই সংস্করণটি শুধু UI ও ডেমো ইন্টারঅ্যাকশন। আসল Wallet, Login, Admin permission, পেমেন্ট যাচাই ও WhatsApp notification চালুর আগে নিরাপদ Backend সংযুক্ত করতে হবে।</div>
+<h2 class="section-title">আমাদের সার্ভিসসমূহ</h2>
+<section class="grid" id="services"></section>
+<h2 class="section-title">My Wallet</h2>
+<section class="card wallet"><div><div class="muted">Demo Available Balance</div><div class="balance" id="balance">৳ 0.00</div><div class="muted" id="who">Guest account</div></div><div class="actions"><button id="addMoneyBtn">Add Balance Request</button><button class="secondary" id="historyBtn">Transaction History</button></div></section>
+<h2 class="section-title">Refer & Earn</h2>
+<section class="card"><p class="muted">আপনার Referral Code: <b id="refcode">LOGIN-REQUIRED</b></p><p class="muted">রেফারেল বোনাসের পরিমাণ Admin নির্ধারণ করবেন।</p></section>
+<h2 class="section-title">যোগাযোগ ও পেমেন্ট</h2>
+<section class="grid">
+<div class="card"><b>Personal Payment</b><p> bKash / Nagad / Rocket / Upay</p><h3>01756159453</h3></div>
+<div class="card"><b>bKash Merchant</b><h3>01581300075</h3></div>
+<div class="card"><b>WhatsApp Helpline</b><h3>+8801581300075</h3><a href="https://wa.me/8801581300075" target="_blank" rel="noopener">শুধুমাত্র WhatsApp-এ মেসেজ করুন</a></div>
+</section>
+<div id="adminArea" class="hidden">
+<h2 class="section-title">Admin Dashboard <span class="pill">Demo Admin</span></h2>
+<div class="grid">
+<div class="card"><b>Customer Management</b><p class="muted">Account status ও role ব্যবস্থাপনা</p></div>
+<div class="card"><b>Wallet Management</b><p class="muted">Balance adjustment ও ledger</p></div>
+<div class="card"><b>Offer Management</b><p class="muted">Add / Edit / Delete / Off</p></div>
+<div class="card"><b>Reseller Management</b><p class="muted">Commission নির্ধারণ</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Offer Settings (Demo)</h3><form id="offerForm"><label>Offer name</label><input id="offerName" required placeholder="Offer name"><label>Regular price (৳)</label><input id="regularPrice" type="number" min="0" required><label>Discount price (৳) — optional, default 0</label><input id="discountPrice" type="number" min="0" value="0"><button>Save Offer</button></form><div id="offerList"></div></div>
+</div>
+</main>
+<footer>© <span id="year"></span> Brilliant Connect. Demo interface.</footer>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="actions" style="justify-content:space-between"><h3 id="modalTitle">Login</h3><button class="secondary" id="closeModal">Close</button></div><div id="modalBody"></div></div></div>
+<script>
+const serviceData=[
+["📱","Brilliant Connect Recharge"],["🌐","Roaming Service (GP, Banglalink, Airtel, Robi)"],["☁️","Drive Offer"],["🎁","Recharge Offer"],["⭐","Special Offer"],["🛡️","VPN Premium"],["👑","Premium Subscription"],["🧾","Bill Payment"],["💵","Roaming SIM Dollar Recharge"],["🌍","Global Service"]
+];
+const services=document.getElementById("services");
+serviceData.forEach(([icon,name])=>{const el=document.createElement("article");el.className="card service";el.innerHTML=`<div class="emoji">${icon}</div><h3>${name}</h3><p>বিস্তারিত ও অর্ডারের জন্য অ্যাকাউন্টে Login করুন।</p><button class="secondary" onclick="requestOffer('${name.replaceAll("'","\\'")}')">Request Offer</button>`;services.appendChild(el)});
+let currentUser=null, balance=0, offers=[];
+const $=id=>document.getElementById(id);
+function showModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
+function closeModal(){$("modal").classList.add("hidden")}
+$("closeModal").onclick=closeModal;
+function update(){ $("balance").textContent="৳ "+balance.toFixed(2);$("who").textContent=currentUser?currentUser.name+" ("+currentUser.role+")":"Guest account";$("refcode").textContent=currentUser?currentUser.ref:"LOGIN-REQUIRED";$("adminArea").classList.toggle("hidden",!currentUser||currentUser.role!=="admin");}
+function requestOffer(name){if(!currentUser){alert("প্রথমে Login করুন।");return}showModal("Offer Request",`<p>${name}</p><form onsubmit="submitOffer(event,'${name.replaceAll("'","\\'")}')"><label>আপনার প্রয়োজনীয় তথ্য / নম্বর</label><textarea id="requestInfo" required placeholder="সার্ভিসের প্রয়োজনীয় তথ্য লিখুন"></textarea><button>Submit Request</button></form>`)}
+function submitOffer(e,name){e.preventDefault();alert("ডেমো: Offer request তৈরি হয়েছে। Live notification-এর জন্য Backend লাগবে।");closeModal()}
+$("loginBtn").onclick=()=>showModal("Login",`<form onsubmit="login(event)"><label>Email / Mobile</label><input id="loginId" required><label>Password</label><input id="loginPass" type="password" required><button>Login</button></form><p class="muted">Demo admin: admin@demo.local / demo123</p>`);
+$("registerBtn").onclick=()=>showModal("Create Account",`<form onsubmit="register(event)"><label>নাম</label><input id="regName" required><label>মোবাইল</label><input id="regPhone" required><label>Email</label><input id="regEmail" type="email" required><label>Password</label><input id="regPass" type="password" minlength="6" required><label>Referral Code (optional)</label><input id="regRef"><button>Create Account</button></form>`);
+function login(e){e.preventDefault();let id=$("loginId").value,pass=$("loginPass").value;if(id==="admin@demo.local"&&pass==="demo123"){currentUser={name:"Administrator",role:"admin",ref:"ADMIN"};balance=0;update();closeModal();return}alert("এই Demo-তে account registration memory-তে থাকে না। Live login-এর জন্য Supabase Backend লাগবে।")}
+function register(e){e.preventDefault();alert("Demo account form কাজের নমুনা। নিরাপদ account তৈরির জন্য Backend সংযুক্ত করতে হবে।");closeModal()}
+$("addMoneyBtn").onclick=()=>{if(!currentUser){alert("প্রথমে Login করুন।");return}showModal("Add Balance Request",`<p>Payment Number: <b>01756159453</b><br>bKash Merchant: <b>01581300075</b></p><form onsubmit="addRequest(event)"><label>Payment method</label><select id="payMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Upay</option><option>bKash Merchant</option><option>Bangla QR</option><option>Bank Transfer</option></select><label>Amount (৳)</label><input id="payAmount" type="number" min="1" required><label>Transaction ID / Reference</label><input id="trx" required><button>Send Request</button></form>`)}
+function addRequest(e){e.preventDefault();alert("ডেমো: Add Money request জমা হয়েছে। Admin approval ও WhatsApp notification-এর জন্য Backend লাগবে।");closeModal()}
+$("historyBtn").onclick=()=>showModal("Transaction History","<p class='muted'>এখনো কোনো ডেমো লেনদেন নেই। Live ledger Backend-এ সংরক্ষিত হবে।</p>");
+$("offerForm").onsubmit=e=>{e.preventDefault();offers.push({name:$("offerName").value,regular:$("regularPrice").value,discount:$("discountPrice").value||0});renderOffers();e.target.reset();$("discountPrice").value=0};
+function renderOffers(){$("offerList").innerHTML=offers.map((o,i)=>`<p>${o.name} — Regular ৳${o.regular}, Discount ৳${o.discount} <button class="danger" onclick="offers.splice(${i},1);renderOffers()">Delete</button></p>`).join("")}
+$("year").textContent=new Date().getFullYear();update();
+</script>
+</body></html>
